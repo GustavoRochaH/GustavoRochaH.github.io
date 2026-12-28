@@ -193,7 +193,7 @@ const S={"barbearia-d": "data:image/webp;base64,UklGRtDNAgBXRUJQVlA4IMTNAgBwWwqd
 document.querySelectorAll("[data-s]").forEach(i=>i.src=S[i.dataset.s]);
 const TX={barbearia:"Barbearia com agenda online, preços e aviso de aberto ou fechado conforme o horário.",padaria:"Padaria com montagem de pedido, total calculado na hora e horário das fornadas.",clinica:"Clínica de fisioterapia com guia por região do corpo, tratamentos e dúvidas comuns."};
 let pronto=0;
-const exemplo=n=>{$("#ext").textContent=TX[n];$("#exl").href=$("#exb").href="exemplos/"+n+".html";const v=$(".vit");v.classList.add("troca");setTimeout(()=>{$("#exd").src="telas/"+n+"-d.webp";$("#exm").src="telas/"+n+"-m.webp";Promise.allSettled([$("#exd").decode(),$("#exm").decode()]).then(()=>{v.classList.remove("troca");dispatchEvent(new Event("scroll"))})},pronto?230:0);pronto=1;document.querySelectorAll("[data-ex]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ex===n))};
+const exemplo=n=>{$("#ext").textContent=TX[n];$("#exl").href=$("#exb").href="exemplos/"+n+".html";const v=$(".vit");v.classList.add("troca");setTimeout(()=>{$("#exd").src="telas/"+n+"-d.webp";$("#exm").src="telas/"+n+"-m.webp";Promise.allSettled([$("#exd").decode(),$("#exm").decode()]).then(()=>{v.classList.remove("troca")})},pronto?230:0);pronto=1;document.querySelectorAll("[data-ex]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ex===n))};
 document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>exemplo(b.dataset.ex));exemplo("barbearia");
 document.querySelectorAll("[data-c]").forEach(a=>{
   const c=a.dataset.c,v=DADOS[c];
@@ -232,16 +232,17 @@ const io=new IntersectionObserver(L=>L.forEach(e=>{if(!e.isIntersecting&&e.bound
 A(".fatos dd").forEach(d=>{if(/^\d+$/.test(d.textContent)){d.dataset.n=d.textContent;d.style.minWidth=d.textContent.length+"ch"}});
 A(".sobe,.item,.cursos li,.g,h1,h2").forEach(e=>io.observe(e));
 const ol=$("#processo ol"),tr=D.createElement("li");tr.className="trilho";tr.setAttribute("aria-hidden","true");tr.innerHTML="<i></i>";ol.prepend(tr);
-const passos=A("#processo .item"),it=A(".estudo .item"),tl=A("#tela img"),jan=$(".hp .janela"),fo=$(".hp .fone"),pal=$(".palco"),vit=$(".vit"),ex=[$("#exd"),$("#exm")],menu=A("nav a:not(.btn)"),sec=menu.map(a=>$(a.getAttribute("href")));
+const passos=A("#processo .item"),it=A(".estudo .item"),tl=A("#tela img"),jan=$(".hp .janela"),fo=$(".hp .fone"),pal=$(".palco"),ex=[$("#exd"),$("#exm")],menu=A("nav a:not(.btn)"),sec=menu.map(a=>$(a.getAttribute("href")));
 $("#servicos").addEventListener("pointermove",e=>{const i=e.target.closest(".item");if(i){const b=i.getBoundingClientRect();i.style.setProperty("--x",e.clientX-b.left+24+"px");i.style.setProperty("--y",e.clientY-b.top+"px")}});
 addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){mx=e.clientX/W*2-1;my=e.clientY/H*2-1}},{passive:true});
 let sujo=1;addEventListener("scroll",()=>sujo=1,{passive:true});addEventListener("resize",()=>sujo=1);
 const rola=()=>{const m=W<861,fim=Math.max(1,D.documentElement.scrollHeight-H);$("#prog").style.transform=`scaleX(${lim(yv/fim)})`;
  let b=pal.getBoundingClientRect();if(b.bottom>-100){const p=lim((H-b.top)/(H*.85)),k=1-p;jan.style.transform=`rotateX(${k*(m?14:24)}deg) translateY(${k*40}px) scale(${.94+p*.06})`;fo.style.transform=`translateY(${(k-.0)*90-lim(-b.top/H)*50}px) rotate(${k*5}deg)`}
- b=vit.getBoundingClientRect();if(b.bottom>-50&&b.top<H+50){const p=lim((H*.62-b.top)/(H*.62+b.height*.55));ex.forEach(i=>{const c=i.parentElement.clientHeight;i.style.transform=`translate3d(0,${-Math.max(0,i.offsetHeight-c)*p}px,0)`})}
  let n=0;it.forEach((e,i)=>{if(e.getBoundingClientRect().top<H*.56)n=i});if(!m)tl.forEach((e,i)=>e.classList.toggle("on",i===n));
  b=ol.getBoundingClientRect();tr.firstChild.style.transform=`scaleY(${lim((H*.68-b.top)/b.height)})`;passos.forEach(e=>e.classList.toggle("ok",e.getBoundingClientRect().top<H*.68));
  let s=-1;sec.forEach((e,i)=>{const r=e.getBoundingClientRect();if(r.top<H*.45&&r.bottom>H*.3)s=i});menu.forEach((a,i)=>a.classList.toggle("on",i===s))};
+// exemplos: parados; com o mouse em cima, rola so aquele
+if(matchMedia("(hover:hover)").matches)ex.forEach(i=>{const q=i.closest(".janela,.fone"),vai=(y,s,c)=>{i.style.transition=`opacity .25s,transform ${s}s ${c}`;i.style.transform=`translate3d(0,${-y}px,0)`};q.addEventListener("pointerenter",()=>{const y=Math.max(0,i.offsetHeight-i.parentElement.clientHeight);vai(y,y/170,"linear")});q.addEventListener("pointerleave",()=>vai(0,.8,"cubic-bezier(.2,.7,.2,1)"))});
 // no celular as telas do Stryve passam sozinhas
 let vez=0;setInterval(()=>{if(W<861&&!D.hidden){vez=(vez+1)%tl.length;tl.forEach((e,i)=>e.classList.toggle("on",i===vez))}},2600);
 let ant=0;const roda=t=>{const d=Math.min(50,t-ant);ant=t;rot+=d*.00006;ys=scrollY;const k=1-Math.exp(-d/85);yv+=(ys-yv)*k;if(Math.abs(ys-yv)>.3)sujo=1;else yv=ys;ax+=(mx-ax)*k*.5;ay+=(my-ay)*k*.5;if(sujo){sujo=0;rola()}pinta(t);requestAnimationFrame(roda)};requestAnimationFrame(roda);
