@@ -66,7 +66,7 @@ section{padding-top:clamp(96px,11vw,150px)}
 .fatos dd{font-size:1.75rem;font-weight:560;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:.5rem}
 .estudo{display:grid;grid-template-columns:1fr 300px;gap:64px;margin-top:3rem;align-items:start}
 .estudo .item{grid-template-columns:1fr;gap:.5rem}
-.estudo .fone{width:100%;position:sticky;top:6rem}
+.estudo .fone{width:100%}
 ol{list-style:none}
 ol .item{grid-template-columns:4rem 1fr 1.5fr}
 .sobre p:not(.mono){color:var(--mu);max-width:60ch;margin-top:1rem;font-size:1.125rem}
@@ -82,7 +82,7 @@ footer{margin-top:128px;border-top:1px solid var(--ln);padding-block:2rem}
  .vit .janela{width:100%}.vit .fone{position:relative;display:block;width:52%;margin:-8% 0 0 auto}.vit{padding-bottom:0}
  .hp .fone,.vit .fone{border-radius:26px;padding:4px}.hp .fone img,.vit .fone .rola{border-radius:22px}
  .g,.item,ol .item,.estudo{grid-template-columns:1fr;gap:.75rem}
- .estudo{gap:2rem}.estudo .fone{position:static;max-width:260px;justify-self:center;order:-1}
+ .estudo{gap:2rem}.estudo .fone{max-width:260px;justify-self:center;order:-1}
  .fatos{grid-template-columns:1fr 1fr}.fatos div:nth-child(3){border-left:0}.fatos div:nth-child(n+3){border-top:1px solid var(--ln)}
 }
 #ceu{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -232,19 +232,18 @@ const io=new IntersectionObserver(L=>L.forEach(e=>{if(!e.isIntersecting&&e.bound
 A(".fatos dd").forEach(d=>{if(/^\d+$/.test(d.textContent)){d.dataset.n=d.textContent;d.style.minWidth=d.textContent.length+"ch"}});
 A(".sobe,.item,.cursos li,.g,h1,h2").forEach(e=>io.observe(e));
 const ol=$("#processo ol"),tr=D.createElement("li");tr.className="trilho";tr.setAttribute("aria-hidden","true");tr.innerHTML="<i></i>";ol.prepend(tr);
-const passos=A("#processo .item"),it=A(".estudo .item"),tl=A("#tela img"),jan=$(".hp .janela"),fo=$(".hp .fone"),pal=$(".palco"),ex=[$("#exd"),$("#exm")],menu=A("nav a:not(.btn)"),sec=menu.map(a=>$(a.getAttribute("href")));
+const passos=A("#processo .item"),tl=A("#tela img"),jan=$(".hp .janela"),fo=$(".hp .fone"),pal=$(".palco"),ex=[$("#exd"),$("#exm")],menu=A("nav a:not(.btn)"),sec=menu.map(a=>$(a.getAttribute("href")));
 $("#servicos").addEventListener("pointermove",e=>{const i=e.target.closest(".item");if(i){const b=i.getBoundingClientRect();i.style.setProperty("--x",e.clientX-b.left+24+"px");i.style.setProperty("--y",e.clientY-b.top+"px")}});
 addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){mx=e.clientX/W*2-1;my=e.clientY/H*2-1}},{passive:true});
 let sujo=1;addEventListener("scroll",()=>sujo=1,{passive:true});addEventListener("resize",()=>sujo=1);
 const rola=()=>{const m=W<861,fim=Math.max(1,D.documentElement.scrollHeight-H);$("#prog").style.transform=`scaleX(${lim(yv/fim)})`;
  let b=pal.getBoundingClientRect();if(b.bottom>-100){const p=lim((H-b.top)/(H*.85)),k=1-p;jan.style.transform=`rotateX(${k*(m?14:24)}deg) translateY(${k*40}px) scale(${.94+p*.06})`;fo.style.transform=`translateY(${(k-.0)*90-lim(-b.top/H)*50}px) rotate(${k*5}deg)`}
- let n=0;it.forEach((e,i)=>{if(e.getBoundingClientRect().top<H*.56)n=i});if(!m)tl.forEach((e,i)=>e.classList.toggle("on",i===n));
  b=ol.getBoundingClientRect();tr.firstChild.style.transform=`scaleY(${lim((H*.68-b.top)/b.height)})`;passos.forEach(e=>e.classList.toggle("ok",e.getBoundingClientRect().top<H*.68));
  let s=-1;sec.forEach((e,i)=>{const r=e.getBoundingClientRect();if(r.top<H*.45&&r.bottom>H*.3)s=i});menu.forEach((a,i)=>a.classList.toggle("on",i===s))};
 // exemplos: parados; com o mouse em cima, rola so aquele
 if(matchMedia("(hover:hover)").matches)ex.forEach(i=>{const q=i.closest(".janela,.fone"),vai=(y,s,c)=>{i.style.transition=`opacity .25s,transform ${s}s ${c}`;i.style.transform=`translate3d(0,${-y}px,0)`};q.addEventListener("pointerenter",()=>{const y=Math.max(0,i.offsetHeight-i.parentElement.clientHeight);vai(y,y/170,"linear")});q.addEventListener("pointerleave",()=>vai(0,.8,"cubic-bezier(.2,.7,.2,1)"))});
-// no celular as telas do Stryve passam sozinhas
-let vez=0;setInterval(()=>{if(W<861&&!D.hidden){vez=(vez+1)%tl.length;tl.forEach((e,i)=>e.classList.toggle("on",i===vez))}},2600);
+// as telas do Stryve passam sozinhas, sem ligacao com a rolagem
+let vez=0;setInterval(()=>{if(!D.hidden){vez=(vez+1)%tl.length;tl.forEach((e,i)=>e.classList.toggle("on",i===vez))}},3200);
 let ant=0;const roda=t=>{const d=Math.min(50,t-ant);ant=t;rot+=d*.00006;ys=scrollY;const k=1-Math.exp(-d/85);yv+=(ys-yv)*k;if(Math.abs(ys-yv)>.3)sujo=1;else yv=ys;ax+=(mx-ax)*k*.5;ay+=(my-ay)*k*.5;if(sujo){sujo=0;rola()}pinta(t);requestAnimationFrame(roda)};requestAnimationFrame(roda);
 })();
 </script>
